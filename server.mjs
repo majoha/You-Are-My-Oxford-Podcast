@@ -21,10 +21,17 @@ app.get('/api/health', async (_request, response) => {
 
 app.get('/api/game/new', async (_request, response) => {
     try {
+        const excludedSeason = typeof _request.query.excludeSeason === 'string' ? _request.query.excludeSeason : '';
         const { rows: seasons } = await pool.query(
-            'SELECT season FROM seasons ORDER BY random() LIMIT 1'
+            "SELECT season FROM seasons WHERE ($1 = '' OR season <> $1) ORDER BY random() LIMIT 1",
+            [excludedSeason]
         );
-        if (!seasons.length) return response.status(503).json({ error: 'No seasons have been imported yet.' });
+        if (!seasons.length) {
+            const message = excludedSeason
+                ? 'No different season is available. Add another season to the database to start a new game.'
+                : 'No seasons have been imported yet.';
+            return response.status(excludedSeason ? 409 : 503).json({ error: message });
+        }
         const season = seasons[0].season;
 
         const [{ rows: players }, { rows: wrongPickCandidates }, { rows: computerBluffCandidates }] = await Promise.all([

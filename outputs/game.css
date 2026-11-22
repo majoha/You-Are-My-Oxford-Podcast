@@ -572,9 +572,34 @@ button {
     color: #aeafa5
 }
 
-.modal .primary {
+.modal-next {
+    margin-top: 18px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.modal-actions {
+    display: grid;
+    gap: 9px;
+    margin-top: 12px;
+}
+
+.modal-actions button {
     width: 100%;
-    margin-top: 14px
+}
+
+.modal .secondary {
+    padding: 11px 16px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: #171912;
+    color: var(--yellow);
+    font-weight: 700;
+}
+
+.modal .secondary:hover {
+    border-color: var(--yellow);
+    background: #24271e;
 }
 
 .win {
